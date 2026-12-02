@@ -74,6 +74,138 @@ html { scrollbar-gutter: stable; }
 </style>
 <style>svg.swiper-navigation-icon { display: none; }</style>
 <style>.home-slider h2 a[href^="tel"] { color: inherit !important; text-decoration: none !important; display: inline !important; padding: inherit !important; font-size: inherit !important; background-color: inherit !important; font-weight: inherit !important; }</style>
+
+<!-- ====== PARCHE MÓVIL: 3 RAYAS, MENÚ Y MODAL ====== -->
+<style>
+/* ---- 3 rayas ---- */
+@media (max-width:991.98px){
+  .navbar-toggler{display:block!important;order:3;margin-left:auto;border:0!important;padding:10px!important;background:none!important;box-shadow:none!important}
+  .navbar-toggler-icon{
+    display:block!important;width:26px!important;height:2px!important;min-height:2px!important;
+    background:#fff!important;background-image:none!important;background-size:0 0!important;
+    position:relative!important;margin:7px 0!important;border-radius:2px
+  }
+  .navbar-toggler-icon::before,.navbar-toggler-icon::after{
+    content:""!important;position:absolute!important;left:0!important;width:26px!important;
+    height:2px!important;background:#fff!important;border-radius:2px
+  }
+  .navbar-toggler-icon::before{top:-8px!important}
+  .navbar-toggler-icon::after{top:8px!important}
+  .col-right{display:none!important}
+  .tbm-button{display:none!important}
+}
+
+/* ---- panel del menú ---- */
+@media (max-width:991.98px){
+  #navbarSupportedContent.collapse:not(.show){display:none!important}
+  #navbarSupportedContent{
+    position:fixed!important;top:108px;left:0;right:0;bottom:0;background:#fff;z-index:1080;
+    overflow-y:auto;padding:0!important;border-top:1px solid #eef0f3
+  }
+  #navbarSupportedContent .region-nav-main,
+  #navbarSupportedContent .tbm,
+  #navbarSupportedContent .tbm-collapse{display:block!important;width:100%!important}
+  .navbar .region-nav-main{margin:0!important}
+  .tbm-nav.level-0{display:block!important;padding:0;margin:0;list-style:none}
+  .tbm-item{border-bottom:1px solid #eef0f3}
+  .tbm-link-container{display:flex!important;align-items:center}
+  .tbm-link.level-1{flex:1;color:#0047ba!important;font-size:15px!important;font-weight:500;padding:15px 18px!important;display:block;background:#fff!important}
+  .tbm-link.level-1:hover{color:#ef2ac1!important}
+  .programa-unica .tbm-link{background:#fff!important;color:#0047ba!important}
+  .tbm-submenu-toggle{
+    display:block!important;width:46px;height:46px;border:0;background:none;color:#0047ba;
+    font-size:0;position:relative;cursor:pointer
+  }
+  .tbm-submenu-toggle::after{
+    content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+    transform:translate(-50%,-70%) rotate(45deg);transition:.2s
+  }
+  .tbm-submenu-toggle[aria-expanded="true"]::after{transform:translate(-50%,-30%) rotate(-135deg)}
+  .tbm-submenu{
+    position:static!important;display:none;border:0!important;box-shadow:none!important;
+    padding:0 0 12px 18px!important;min-width:0!important;width:auto!important;background:#fff
+  }
+  .tbm-submenu.abierto{display:block!important}
+  .tbm-submenu .tbm-row{display:block!important}
+  .tbm-column{width:100%!important}
+  .tbm-submenu p{color:#0047ba!important;font-weight:600;margin:6px 0;font-size:13px}
+  .tbm-submenu ul{list-style:none;margin:0;padding:0}
+  .tbm-submenu li a{display:block;color:#3d3d3d;font-size:14px;padding:7px 0}
+  .mobile-menu{display:block!important;padding:16px 18px 6px}
+  .mobile-menu .btn-bel{
+    display:block!important;text-align:center;background:#ef2ac1!important;color:#fff!important;
+    border-radius:6px;padding:14px!important;font-size:15px;font-weight:600;height:auto!important
+  }
+  .mobile-menu.menu-corporacion{border-top:1px solid #eef0f3;margin-top:10px;padding-top:8px}
+  .mobile-menu.menu-corporacion ul{list-style:none;margin:0;padding:0;display:block!important}
+  .mobile-menu.menu-corporacion .nav-link{
+    display:block;color:#3d3d3d;font-size:15px;padding:14px 0;border-bottom:1px solid #f4f5f7
+  }
+}
+
+/* ---- modal ---- */
+#modalBel{position:fixed!important;inset:0;z-index:1055;display:none;overflow-y:auto;padding:0;margin:0}
+#modalBel.show{display:block!important}
+.modal-backdrop{position:fixed!important;inset:0;background:#000;opacity:.5;z-index:1050}
+body.modal-open{overflow:hidden}
+
+#modalBel .modal-dialog{margin:0 auto!important;max-width:780px}
+#modalBel .modal-content{border:0!important;border-radius:0!important;min-height:100vh;background:#fff;position:relative;box-shadow:none}
+#modalBel .modal-header{border:0!important;padding:14px 14px 0!important;justify-content:flex-end}
+#modalBel .btn-close{
+  width:34px;height:34px;padding:0!important;border:0;background:transparent!important;cursor:pointer;
+  font-size:0;position:relative;opacity:1;margin:0
+}
+#modalBel .btn-close::before,#modalBel .btn-close::after{
+  content:"";position:absolute;top:50%;left:50%;width:20px;height:2px;background:#3d3d3d
+}
+#modalBel .btn-close::before{transform:translate(-50%,-50%) rotate(45deg)}
+#modalBel .btn-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+#modalBel .modal-body{padding:4px 18px 20px!important}
+.modal-bel-heading{text-align:center;margin-bottom:22px}
+.modal-bel-logo{display:block!important;margin:0 auto 18px!important;width:185px!important;height:auto!important}
+.modal-bel-title{font-size:18px!important;font-weight:600;color:#3d3d3d;margin:0 0 10px!important;line-height:1.35}
+.modal-bel-heading p{font-size:13px;color:#696a6a;margin:0}
+
+.modal-bel-cards{display:grid!important;grid-template-columns:1fr!important;gap:14px}
+.modal-bel-card{position:relative;border:1px solid #b7d3f7!important;border-radius:12px!important;padding:16px 16px 14px!important;background:#fff}
+.modal-bel-new-tag{
+  position:absolute;top:-10px;right:12px;color:#fff;font-size:9px;font-weight:700;
+  letter-spacing:.5px;padding:4px 9px;border-radius:4px
+}
+.modal-bel-card-container>img{
+  width:38px!important;height:38px!important;padding:8px;border-radius:8px;background:#eaf3fd;
+  object-fit:contain;margin-bottom:12px
+}
+.modal-bel-names h3{font-size:15px!important;font-weight:700;color:#3d3d3d;margin:0!important;line-height:1.3}
+.modal-bel-names h4{margin:2px 0 0!important;font-size:11px!important;font-weight:700;letter-spacing:.05em}
+.color-lightblue{color:#00a7e1!important}
+.modal-bel-card p{font-size:13px;color:#696a6a;margin:10px 0 12px!important;line-height:1.45}
+.modal-bel-card p a{
+  display:inline-flex;align-items:center;gap:6px;color:#0047ba!important;
+  font-weight:500;font-size:13.5px;line-height:1
+}
+.modal-bel-card p a::after{
+  content:"";width:7px;height:11px;flex:none;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1 1l5.4 5.5L1 12' fill='none' stroke='%230047ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain
+}
+#modalBel .modal-footer{border-top:1px solid #eef0f3!important;justify-content:center;padding:16px}
+.disclaimer{font-size:13px;color:#696a6a;margin:0;text-align:center}
+.color-blue{color:#0047ba!important;font-weight:700}
+
+@media (min-width:992px){
+  #modalBel{padding:30px 16px}
+  #modalBel .modal-content{border-radius:14px!important;min-height:0;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  #modalBel .modal-body{padding:4px 30px 24px!important}
+  .modal-bel-cards{grid-template-columns:repeat(3,1fr)!important}
+  .modal-bel-title{font-size:23px!important}
+  .modal-bel-logo{width:220px!important}
+}
+</style>
+<!-- ====== FIN DEL PARCHE ====== -->
+
 <link rel="icon" href="https://www.globalbank.com.pa/themes/custom/globalbank_theme/favicon.ico" type="image/vnd.microsoft.icon">
 <title>Banca Personal | Global Bank, tu banco de confianza</title>
 <link rel="stylesheet" media="all" href="https://www.globalbank.com.pa/sites/default/files/css/css_LqiPgXO1EcMYT3-B3yialq9KulNOJ_jqTvCpOma6YoY.css?delta=0&language=es&theme=globalbank_theme&include=eJxlz0FuAyEMBdALkWHV8yB7-GXQGIywSZWevmmymErdWPbbfH9WdfNJ4yMyGQJfd4MZFVjYT-TqOlPtGd1ZdD_jnz3sOhG7zkZSvxGKKJMw9TP5gYb4hpv5Q2ovYdCk8ow4LOa5Bsl2ybb6WCzVDuQwYUO71TuSEwvSZxXHjJffXh7sYY72buCcGgo19PUffl94NrpXfFl8za1pXoIfs1Bn0w">
@@ -1016,6 +1148,40 @@ html { scrollbar-gutter: stable; }
       });
     });
   </script>
+
+  <!-- ====== PARCHE MÓVIL: desplegables, posición del panel y cierre ====== -->
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.tbm-submenu-toggle');
+      if (!b) return;
+      var sub = b.closest('.tbm-item').querySelector('.tbm-submenu');
+      var abierto = b.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.tbm-submenu.abierto').forEach(function (s) { s.classList.remove('abierto'); });
+      document.querySelectorAll('.tbm-submenu-toggle').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      if (!abierto) { sub.classList.add('abierto'); b.setAttribute('aria-expanded', 'true'); }
+    });
+
+    document.querySelectorAll('[data-bs-target="#modalBel"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var col = document.getElementById('navbarSupportedContent');
+        if (col && col.classList.contains('show') && window.bootstrap) {
+          bootstrap.Collapse.getOrCreateInstance(col).hide();
+        }
+      });
+    });
+
+    function ajustarPanel(){
+      var cab = document.querySelector('.header-navigation');
+      var pan = document.getElementById('navbarSupportedContent');
+      if (cab && pan) pan.style.top = cab.getBoundingClientRect().bottom + 'px';
+    }
+    window.addEventListener('resize', ajustarPanel);
+    window.addEventListener('load', ajustarPanel);
+    var tog = document.querySelector('.navbar-toggler');
+    if (tog) tog.addEventListener('click', function(){ setTimeout(ajustarPanel, 0); });
+    ajustarPanel();
+  </script>
+  <!-- ====== FIN DEL PARCHE ====== -->
 
   <gb-chat host="https://globots-api.us-east-1.elasticbeanstalk.com" bot-id="9d34ff50-06b6-4947-b756-0e58963ec1ef" btn-background="#ef2ac1" bot-name="Asistente Virtual" background="#0047ba" color="#fff" z-index="10"></gb-chat>
   <script crossorigin type="module" src="https://d3lm6l9x5u.cloudfront.net/globots/v1.2.0/globots.js"></script>
